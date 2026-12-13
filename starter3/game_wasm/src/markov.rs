@@ -7,8 +7,13 @@ pub fn advance<const N: usize>(
     distribution: Distribution<N>,
     transition: Transition<N>,
 ) -> Distribution<N> {
-    let _ = (distribution, transition);
-    todo!("Implement the matrix-vector product P x")
+    let mut result = [0.0_f64; N];
+    for destination in 0..N {
+        for source in 0..N {
+            result[destination] += transition[destination][source] * distribution[source];
+        }
+    }
+    result
 }
 
 /// Find a stationary distribution of a two-state chain by power iteration.
