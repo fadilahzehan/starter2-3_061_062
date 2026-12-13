@@ -339,11 +339,19 @@ impl GameEngine {
             }
             let x = left + plank * PLANK_WIDTH;
             let y = top - (PLANK_DROP_TICKS - age).max(0);
-            self.draw_rect(x, y, PLANK_WIDTH, height, [110, 71, 46, 255]);
-            self.draw_rect(x, y, PLANK_WIDTH - 1, height - 1, [199, 150, 84, 255]);
-            self.draw_rect(x, y, PLANK_WIDTH - 1, 1, [232, 188, 117, 255]);
-            for nail_y in [y + 3, y + height - 4] {
-                self.draw_rect(x + 2, nail_y, 1, 1, [81, 61, 53, 255]);
+            self.draw_rect(x, y + 1, PLANK_WIDTH, height - 2, [92, 58, 38, 255]);
+            self.draw_rect(x, y + 3, PLANK_WIDTH, height - 6, [139, 94, 60, 255]);
+            self.draw_rect(x, y + 6, PLANK_WIDTH, 5, [168, 120, 76, 255]);
+            self.draw_rect(x, y + height - 9, PLANK_WIDTH, 2, [110, 72, 46, 255]);
+            if plank % 2 == 0 {
+                self.draw_rect(x + 1, y + 13, 3, 1, [102, 66, 42, 255]);
+                self.draw_rect(x + 2, y + 21, 3, 1, [102, 66, 42, 255]);
+            }
+            if plank == 0 {
+                self.draw_rect(x, y + 3, 2, height - 6, [226, 190, 140, 255]);
+            }
+            if plank == PLANK_COUNT - 1 {
+                self.draw_rect(x + PLANK_WIDTH - 2, y + 3, 2, height - 6, [226, 190, 140, 255]);
             }
         }
     }
