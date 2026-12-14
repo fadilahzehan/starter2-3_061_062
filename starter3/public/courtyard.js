@@ -11,8 +11,8 @@ export const encounterNames = Object.freeze(['Trainer', 'Slime Lumut', 'Slime Em
 const encounters = [
   { x: 26, y: 14, sprite: 'trainer' },
   { x: 11, y: 11, sprite: 'moss-monster' },
-  { x: 38, y: 18, sprite: 'moss-monster', filter: 'hue-rotate(95deg)' },
-  { x: 10, y: 24, sprite: 'moss-monster', filter: 'hue-rotate(295deg)' },
+  { x: 38, y: 18, sprite: 'moss-monster', filter: 'hue-rotate(100deg)' },
+  { x: 10, y: 24, sprite: 'moss-monster', filter: 'hue-rotate(155deg) saturate(.75) brightness(1.15)' },
 ];
 
 const terrain = Array.from({ length: ROWS }, () => Array(COLUMNS).fill('lawn'));
